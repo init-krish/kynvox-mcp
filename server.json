@@ -1,12 +1,21 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.init-krish/kynvox-mcp",
-  "title": "Kynvox MCP",
-  "description": "Local-first desktop workspace and shared MCP memory for multi-agent coding workflows.",
-  "version": "0.1.0",
+  "title": "Kynvox",
+  "description": "Shared local project memory, work claims, and approval gate for Claude Code, Cursor & MCP agents.",
+  "version": "0.1.1",
   "websiteUrl": "https://kynvox.in",
   "repository": {
     "url": "https://github.com/init-krish/kynvox-mcp",
     "source": "github"
-  }
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/init-krish/kynvox-mcp/main/assets/app-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1024x1024"
+      ]
+    }
+  ]
 }
