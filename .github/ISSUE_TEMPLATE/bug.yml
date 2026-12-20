@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a bug in Kynvox private beta or MCP integration
+labels: ["bug"]
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Operating System & Version
+      placeholder: "Windows 11 / macOS 15"
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Connected MCP Client (if applicable)
+      placeholder: "Claude Code, Cursor, or another MCP client"
+    validations:
+      required: false
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Describe what happened and what you expected. Do not paste API keys, tokens, or private repository details.
+    validations:
+      required: true

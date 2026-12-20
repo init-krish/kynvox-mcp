@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Manifest & Public Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate server.json
+        run: |
+          jq empty server.json
+          DESC_LEN=$(jq -r '.description | length' server.json)
+          echo "server.json description length: $DESC_LEN"
+          test "$DESC_LEN" -le 100
+          jq -e '.name == "io.github.init-krish/kynvox-mcp"' server.json > /dev/null
+          jq -e '.websiteUrl == "https://kynvox.in"' server.json > /dev/null
+
+      - name: Verify required visual assets exist
+        run: |
+          test -f assets/banner.png
+          test -f assets/kynvox-tour.mp4
+          test -f assets/screen-project-notes.jpg
+          test -f assets/screen-spec-workflow.jpg
+
+      - name: Public hygiene check
+        run: |
+          ! grep -rnE "AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|@gmail\.com|@outlook\.com" README.md SECURITY.md CHANGELOG.md LICENSE server.json examples/
